@@ -59,7 +59,7 @@ class MainActivity : ComponentActivity() {
                         count++
 
                     }) {
-                        Text("Click me!")
+                        Text(text = "Click me: $count")
                     }
                 }
 
