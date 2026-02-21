@@ -11,16 +11,21 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Button
+import androidx.compose.material3.Divider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,23 +48,60 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             LearningContractProofJonathonChangTheme {
-                var count by remember {
-                    mutableStateOf(0)
+                //name just entered in insertion bar
+                var name by remember {
+                    mutableStateOf("")
+                }
+                //list of names
+                var names by remember {
+                    mutableStateOf(listOf<String>())
                 }
                 Column(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(16.dp)
                 ) {
-                    Text(
-                        text = count.toString(),
-                        fontSize = 30.sp
-                    )
-                    Button(onClick = {
-                        count++
+                    Row(
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        //Creates bar for text insertion
+                        OutlinedTextField(
+                            value = name,
+                            onValueChange = { text ->
+                                name = text
 
-                    }) {
-                        Text(text = "Click me: $count")
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
+                        //Add spacing between 'add' button and name insertion
+                        Spacer(modifier = Modifier.width(16.dp))
+
+                        //'add' button
+                        Button({
+                            if(name.isNotBlank()) {
+                                //Add name to names list
+                                names = names + name
+
+                                //reset name in the insertion bar to blank
+                                name = ""
+
+                            }
+                        }) {
+                            Text(text = "Add")
+                        }
+                    }
+
+                    //Column that displays names added to 'names' list
+                    LazyColumn {
+                        items(names) {currentName ->
+                            Text(text = currentName,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp)
+                            )
+                            //Add divider into names dispaly list
+                            Divider()
+                        }
                     }
                 }
 
