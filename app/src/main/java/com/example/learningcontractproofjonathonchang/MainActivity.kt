@@ -57,6 +57,7 @@ class MainActivity : ComponentActivity() {
                     mutableStateOf(listOf<String>())
                 }
                 Column(
+                    verticalArrangement = Arrangement.Top,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(16.dp)
@@ -90,25 +91,35 @@ class MainActivity : ComponentActivity() {
                             Text(text = "Add")
                         }
                     }
+                    //Calls composable
+                    NameList(names)
 
-                    //Column that displays names added to 'names' list
-                    LazyColumn {
-                        items(names) {currentName ->
-                            Text(text = currentName,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp)
-                            )
-                            //Add divider into names dispaly list
-                            Divider()
-                        }
-                    }
+
                 }
 
             }
         }
     }
 }
+//Reusable componenet for other needs
+//Column to dispaly names
+@Composable
+fun NameList(
+    names: List<String>,
+    modifier: Modifier = Modifier
+) {
+    //Column that displays names added to 'names' list
+    LazyColumn {
+        items(names) {currentName ->
+            Text(text = currentName,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp)
+            )
+            //Add divider into names dispaly list
+            Divider()
+        }
+    }
 
-
+}
 
